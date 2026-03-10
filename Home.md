@@ -183,4 +183,4 @@ O produto será um **Sistema de Controle de Estoque** que permitirá registrar p
 
 # 2.4 Diagrama de Caso de Uso – Sistema GDE
 
-![Diagrama]()
+![Diagrama](Diagramade Casode Uso.drawio.png)
