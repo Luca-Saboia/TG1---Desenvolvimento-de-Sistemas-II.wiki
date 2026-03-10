@@ -183,4 +183,4 @@ O produto será um **Sistema de Controle de Estoque** que permitirá registrar p
 
 # 2.4 Diagrama de Caso de Uso – Sistema GDE
 
-![Diagrama]([Diagrama_de _Caso_de_Uso.drawio.png](https://github.com/Luca-Saboia/TG1---Desenvolvimento-de-Sistemas-II/blob/main/Diagrama_de%20_Caso_de_Uso.drawio.png))
+![Diagrama de Caso de Uso](https://github.com/Luca-Saboia/TG1---Desenvolvimento-de-Sistemas-II/blob/main/Diagrama_de%20_Caso_de_Uso.drawio.png?raw=true)
