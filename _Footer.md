@@ -337,7 +337,7 @@ campo Motivo
 botão Registrar Saída
 
 Objetivo:
-
+# 
 controlar as saídas de produtos do estoque.
 
 Tela de Consulta de Estoque
