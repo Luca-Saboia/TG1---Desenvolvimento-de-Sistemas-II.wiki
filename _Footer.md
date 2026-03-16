@@ -1,41 +1,76 @@
-# Modelo de Domínio
-
 Modelagem de Negócio e Prototipação
-1. Modelo de Domínio
+Introdução
 
-A modelagem de domínio foi realizada a partir da análise do diagrama de casos de uso do sistema GDE (Gerenciamento de Estoque). Foram identificadas as principais entidades envolvidas no sistema e seus relacionamentos, considerando as interações entre os atores Administrador, Operador de Estoque e Sistema de Vendas.
+Este documento apresenta a modelagem de domínio e a prototipação das telas do sistema GDE (Gerenciamento de Estoque), desenvolvido com base no diagrama de casos de uso fornecido no projeto.
 
-1.1 Identificação das Entidades do Domínio
+O sistema possui três atores principais:
 
-A partir dos casos de uso, foram identificadas as seguintes entidades principais:
+Administrador
+
+Operador de Estoque
+
+Sistema de Vendas
+
+Cada ator possui diferentes responsabilidades dentro do sistema, relacionadas à gestão de produtos, movimentação de estoque e geração de relatórios.
+
+Modelo de Domínio
+Identificação das Entidades
+
+A modelagem de domínio foi realizada a partir da análise dos casos de uso, identificando as principais entidades e seus relacionamentos dentro do sistema.
+
+As principais entidades do domínio são:
 
 Produto
 
-Representa os itens armazenados no estoque.
+Movimentação de Estoque
 
-Atributos
+Usuário
+
+Relatório de Estoque
+
+Integração com Sistema de Vendas
+
+Entidade Produto
+
+A entidade Produto representa os itens armazenados no estoque do sistema.
+
+Atributos principais:
 
 idProduto
 
 nome
 
-descrição
+descricao
 
-preço
+preco
 
 quantidadeEstoque
 
 categoria
 
-Movimentação de Estoque
+Responsabilidades:
 
-Representa qualquer alteração na quantidade de um produto.
+armazenar informações sobre os produtos
 
-Atributos
+permitir cadastro, edição e exclusão
+
+controlar a quantidade disponível no estoque
+
+Entidade Movimentação de Estoque
+
+Representa qualquer alteração realizada na quantidade de um produto.
+
+Essa movimentação pode ser:
+
+Entrada de produto
+
+Saída de produto
+
+Atributos principais:
 
 idMovimentacao
 
-tipoMovimentacao (entrada ou saída)
+tipoMovimentacao
 
 quantidade
 
@@ -43,11 +78,19 @@ data
 
 produto
 
-Usuário
+Responsabilidades:
 
-Representa os usuários que acessam o sistema.
+registrar alterações no estoque
 
-Atributos
+manter histórico de movimentações
+
+atualizar a quantidade disponível de produtos
+
+Entidade Usuário
+
+Representa os usuários que possuem acesso ao sistema.
+
+Atributos principais:
 
 idUsuario
 
@@ -59,17 +102,17 @@ senha
 
 tipoUsuario
 
-O tipo de usuário pode ser:
+Os usuários podem ser classificados em dois tipos:
 
 Administrador
 
-Operador de estoque
+Operador de Estoque
 
-Relatório de Estoque
+Entidade Relatório de Estoque
 
-Representa os relatórios gerados pelo sistema para análise do estoque.
+A entidade Relatório de Estoque representa os relatórios gerados para análise e controle dos produtos armazenados.
 
-Atributos
+Atributos principais:
 
 idRelatorio
 
@@ -79,11 +122,19 @@ listaProdutos
 
 quantidadeTotalProdutos
 
+Responsabilidades:
+
+consolidar dados do estoque
+
+gerar relatórios gerenciais
+
+auxiliar na tomada de decisão
+
 Integração com Sistema de Vendas
 
-Representa a comunicação entre o sistema de vendas e o sistema de estoque.
+O sistema de estoque possui integração com o Sistema de Vendas, permitindo que vendas realizadas gerem automaticamente uma saída de produto no estoque.
 
-Atributos
+Atributos principais:
 
 idVenda
 
@@ -93,52 +144,79 @@ quantidadeVendida
 
 dataVenda
 
-1.2 Relacionamentos do Modelo de Domínio
+Responsabilidades:
 
-Os principais relacionamentos identificados foram:
+comunicar vendas ao sistema de estoque
 
-Um Produto pode possuir várias Movimentações de Estoque.
+atualizar automaticamente a quantidade de produtos disponíveis
 
-Uma Movimentação de Estoque está associada a apenas um Produto.
+Relacionamentos do Modelo de Domínio
 
-Um Usuário pode registrar várias movimentações.
+Os principais relacionamentos identificados no sistema são:
 
-O Sistema de Vendas pode gerar automaticamente uma saída de produto no estoque.
+Um Produto pode possuir várias Movimentações de Estoque
 
-O Administrador pode gerar Relatórios de Estoque.
+Cada Movimentação de Estoque está associada a um Produto
 
-1.3 Forma utilizada para realizar a modelagem
+Um Usuário pode registrar diversas movimentações
 
-A modelagem de domínio foi construída utilizando duas abordagens principais:
+O Sistema de Vendas pode gerar automaticamente saídas de produtos
 
-1. Baseada nos Casos de Uso
+O Administrador pode gerar Relatórios de Estoque
 
-Os casos de uso serviram como base para identificar as entidades e suas responsabilidades.
+Forma de Construção da Modelagem
+
+A modelagem foi construída utilizando duas abordagens principais.
+
+Modelagem baseada nos Casos de Uso
+
+Os casos de uso do diagrama foram utilizados para identificar as entidades do sistema.
 
 Exemplos:
 
 Cadastrar produto / Editar produto / Excluir produto
+
 → originaram a entidade Produto
 
 Registrar entrada de produto
+
 → originou a entidade Movimentação de Estoque (Entrada)
 
 Registrar saída de produto
+
 → originou a entidade Movimentação de Estoque (Saída)
 
 Gerar relatório de estoque
+
 → originou a entidade Relatório de Estoque
 
 Registrar saída automática de produto
-→ originou a entidade Integração com Sistema de Vendas
 
-2. Uso de Padrões de Análise
+→ originou a integração com o Sistema de Vendas
 
-Foi aplicado o padrão de análise Entidade-Controlador.
+Uso de Padrões de Análise
 
-Entidades: Produto, Movimentação, Usuário, Relatório
+Foi aplicado o padrão de análise Entidade–Controlador.
 
-Controladores: responsáveis por executar regras de negócio como registrar entrada, registrar saída e gerar relatórios.
+As Entidades representam os dados do sistema:
+
+Produto
+
+Movimentação
+
+Usuário
+
+Relatório
+
+Os Controladores são responsáveis por executar as regras de negócio:
+
+registrar entrada de produto
+
+registrar saída de produto
+
+gerar relatórios
+
+atualizar estoque
 
 Também foi aplicado o conceito de generalização de usuários, onde:
 
@@ -148,37 +226,45 @@ Operador de Estoque
 
 são especializações da entidade Usuário.
 
-2. Prototipação
+Prototipação
+Objetivo da Prototipação
 
-A prototipação foi realizada utilizando wireframes de baixa fidelidade, com o objetivo de representar as telas principais do sistema e a navegação entre elas.
+A prototipação foi realizada utilizando wireframes de baixa fidelidade, com o objetivo de representar:
 
-As telas foram projetadas considerando as ações realizadas pelos diferentes tipos de usuários do sistema.
+as principais telas do sistema
 
-2.1 Tela de Login
+a navegação entre elas
 
-Objetivo: permitir que o usuário acesse o sistema.
+as interações dos usuários
 
-Elementos principais:
+As telas foram criadas considerando as ações realizadas pelos diferentes tipos de usuários.
 
-Campo de usuário
+Telas do Sistema
+Tela de Login
 
-Campo de senha
+A tela de login permite que o usuário acesse o sistema.
 
-Botão Entrar
+Principais elementos:
 
-Mensagem de erro em caso de login inválido
+campo Usuário
 
-Fluxo:
+campo Senha
 
-Usuário → Login → Sistema identifica se é administrador ou operador.
+botão Entrar
 
-2.2 Tela Principal (Dashboard)
+mensagem de erro em caso de login inválido
 
-Após o login o usuário é direcionado para o painel principal.
+Objetivo:
 
-Elementos:
+controlar o acesso ao sistema e identificar o tipo de usuário.
 
-Menu lateral contendo:
+Tela Principal (Dashboard)
+
+Após realizar login, o usuário é direcionado ao painel principal do sistema.
+
+A tela contém um menu lateral com as principais funcionalidades.
+
+Opções disponíveis:
 
 Cadastrar produto
 
@@ -186,95 +272,108 @@ Editar produto
 
 Excluir produto
 
-Registrar entrada
+Registrar entrada de produto
 
-Registrar saída
+Registrar saída de produto
 
 Consultar estoque
 
-Gerar relatório
+Gerar relatório de estoque
 
-O conteúdo exibido depende do tipo de usuário.
+O conteúdo exibido depende do tipo de usuário logado.
 
-2.3 Tela de Cadastro de Produto
+Tela de Cadastro de Produto
 
-Utilizada pelo Administrador.
+Esta tela é utilizada pelo Administrador para cadastrar novos produtos.
 
-Elementos:
+Elementos principais:
 
-Campo nome do produto
+campo Nome do produto
 
-Campo descrição
+campo Descrição
 
-Campo categoria
+campo Categoria
 
-Campo preço
+campo Preço
 
-Botão Salvar
+botão Salvar
 
-Botão Cancelar
+botão Cancelar
 
-Objetivo: cadastrar novos produtos no sistema.
+Objetivo:
 
-2.4 Tela de Registro de Entrada de Produto
+permitir o cadastro de novos produtos no sistema.
 
-Utilizada pelo Operador de Estoque.
+Tela de Registro de Entrada de Produto
 
-Elementos:
+Tela utilizada pelo Operador de Estoque.
 
-Seleção de produto
+Elementos principais:
 
-Campo quantidade
+seleção de Produto
 
-Campo data
+campo Quantidade
 
-Botão Registrar Entrada
+campo Data
 
-Objetivo: registrar a chegada de novos produtos ao estoque.
+botão Registrar Entrada
 
-2.5 Tela de Registro de Saída de Produto
+Objetivo:
 
-Elementos:
+registrar a chegada de novos produtos ao estoque.
 
-Seleção de produto
+Tela de Registro de Saída de Produto
 
-Campo quantidade
+Tela responsável por registrar a retirada de produtos do estoque.
 
-Campo motivo da saída
+Elementos principais:
 
-Botão Registrar Saída
+seleção de Produto
 
-Objetivo: registrar retirada de produtos do estoque.
+campo Quantidade
 
-2.6 Tela de Consulta de Estoque
+campo Motivo
 
-Elementos:
+botão Registrar Saída
 
-Lista de produtos
+Objetivo:
 
-Quantidade disponível
+controlar as saídas de produtos do estoque.
 
-Campo de busca
+Tela de Consulta de Estoque
 
-Filtros por categoria
+Permite visualizar todos os produtos disponíveis no estoque.
 
-Objetivo: permitir que o operador visualize o estoque atual.
+Elementos principais:
 
-2.7 Tela de Relatório de Estoque
+campo de Pesquisa
 
-Utilizada pelo Administrador.
+tabela com produtos
 
-Elementos:
+quantidade disponível
 
-Filtro por data
+filtros por categoria
 
-Lista de produtos
+Objetivo:
 
-Quantidade disponível
+facilitar a visualização e consulta do estoque atual.
 
-Botão Gerar relatório
+Tela de Relatório de Estoque
 
-Botão Exportar PDF
+Tela utilizada pelo Administrador para geração de relatórios.
 
-Objetivo: gerar relatórios para análise do estoque.
+Elementos principais:
 
+filtro por data
+
+lista de produtos
+
+quantidade disponível
+
+botão Gerar Relatório
+
+botão Exportar PDF
+
+Objetivo:
+
+gerar relatórios para análise e controle do estoque.
