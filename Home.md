@@ -1,1 +1,1 @@
-Welcome to the TG1---Desenvolvimento-de-Sistemas-II wiki!
+Desenvolvimento-de-Sistemas-II wiki!
