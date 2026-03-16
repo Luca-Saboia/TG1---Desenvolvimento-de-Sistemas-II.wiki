@@ -68,3 +68,4 @@ Aluno: Luca Silva Saboia - RA: 10736834 Aluno: Anthony Veloso - RA: 10737481 Alu
 **Operacional: Telas específicas para registro de entradas e saídas rápidas.**
 
 **Consulta & Relatórios: Tabelas com filtros avançados e exportação para PDF.**
+<img width="2504" height="2891" alt="Component 1" src="https://github.com/user-attachments/assets/565b6f9b-5bf7-4dcc-8e9b-25cacba9ab4a" />
