@@ -69,4 +69,7 @@ Aluno: Luca Silva Saboia - RA: 10736834 Aluno: Anthony Veloso - RA: 10737481 Alu
 
 **Consulta & Relatórios: Tabelas com filtros avançados e exportação para PDF.**
 
+<img width="625" height="629" alt="image" src="https://github.com/user-attachments/assets/18e879c4-e24a-4ad3-9d76-0d53b66673ea" />
+
+
 
