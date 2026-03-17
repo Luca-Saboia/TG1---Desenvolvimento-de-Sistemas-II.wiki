@@ -69,9 +69,16 @@ Aluno: Luca Silva Saboia - RA: 10736834 Aluno: Anthony Veloso - RA: 10737481 Alu
 
 **Consulta & Relatórios: Tabelas com filtros avançados e exportação para PDF.**
 
+# # Prototipação
+
 <img width="625" height="629" alt="image" src="https://github.com/user-attachments/assets/18e879c4-e24a-4ad3-9d76-0d53b66673ea" />
 
 Link do figma: https://www.figma.com/design/vKCUjeIFsGNR9texY1LZi9/Prot%C3%B3tipo---Sistema-GDE?node-id=0-1&t=9MUwr3DhxU4hrVNQ-1
+
+# # Modelo de domínio
+
+
+<img width="823" height="782" alt="ModelodeDominio drawio" src="https://github.com/user-attachments/assets/18b9951d-fa1d-4082-bee0-c34e8f158b34" />
 
 
 
