@@ -77,8 +77,7 @@ Link do figma: https://www.figma.com/design/vKCUjeIFsGNR9texY1LZi9/Prot%C3%B3tip
 
 # # Modelo de domínio
 
-
-
+<img width="633" height="561" alt="Diagrama sem nome drawio" src="https://github.com/user-attachments/assets/bbb2261d-a165-44ad-abe0-0074908f5764" />
 
 
 
