@@ -78,7 +78,7 @@ Link do figma: https://www.figma.com/design/vKCUjeIFsGNR9texY1LZi9/Prot%C3%B3tip
 # # Modelo de domínio
 
 
-<img width="823" height="782" alt="ModelodeDominio drawio" src="https://github.com/user-attachments/assets/18b9951d-fa1d-4082-bee0-c34e8f158b34" />
+
 
 
 
