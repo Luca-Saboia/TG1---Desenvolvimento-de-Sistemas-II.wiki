@@ -71,9 +71,9 @@ Aluno: Luca Silva Saboia - RA: 10736834 Aluno: Anthony Veloso - RA: 10737481 Alu
 
 # # Prototipação
 
-<img width="625" height="629" alt="image" src="https://github.com/user-attachments/assets/18e879c4-e24a-4ad3-9d76-0d53b66673ea" />
+<img width="786" height="723" alt="image" src="https://github.com/user-attachments/assets/d56ab857-9121-40e5-8f27-75be52943e1c" />
 
-Link do figma: https://www.figma.com/design/vKCUjeIFsGNR9texY1LZi9/Prot%C3%B3tipo---Sistema-GDE?node-id=0-1&t=9MUwr3DhxU4hrVNQ-1
+Link do figma: https://www.figma.com/design/vKCUjeIFsGNR9texY1LZi9/Prot%C3%B3tipo---Sistema-GDE?node-id=3-55&t=050Hta9GfrOQJoZg-1
 
 # # Modelo de domínio
 
