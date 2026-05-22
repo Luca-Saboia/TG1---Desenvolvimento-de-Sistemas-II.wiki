@@ -1,111 +1,70 @@
-Welcome to the TG4---Desenvolvimento-de-Sistemas-II wiki!
-
-Aluno: Luca Silva Saboia - RA: 10736834 Aluno: Anthony Veloso - RA: 10737481 Aluno: Matheus Mancini - RA: 10742794 Aluno: Eduardo Olivato - RA: 10738072
-
 # 1. Modelagem com GRASP
 ## 1.1 Caso de Uso Principal
+Para a aplicação dos padrões GRASP, foi selecionado o caso de uso “Registrar Entrada de Produto”, pois ele representa uma operação central do sistema de controle de estoque e envolve a interação harmônica e desacoplada entre diferentes camadas da aplicação (usuário, interface, controle, negócio e persistência).
 
-Para a aplicação dos padrões GRASP, foi selecionado o caso de uso “Registrar Entrada de Produto”, pois ele representa uma operação central do sistema de controle de estoque e envolve interação entre diferentes camadas (usuário, interface, controle e domínio).
-
-### Resumo do fluxo:
-
+### Resumo do fluxo corrigido:
 - O operador inicia o processo de registro de entrada de produto na interface do sistema.
-- A interface solicita ao controlador o processamento da operação.
-- O controlador requisita os dados da entrada do produto.
-- A interface retorna o identificador do produto e a quantidade informada.
-- O controlador solicita ao :BDEstoque a busca do produto informado.
-- O :BDEstoque localiza e retorna os dados do produto.
-- O controlador solicita ao :BDEstoque a atualização da quantidade do produto.
-- O :BDEstoque encaminha a solicitação para a classe :Estoque.
-- A classe :Estoque solicita ao :Produto a atualização da quantidade.
-- O produto realiza a alteração da quantidade em estoque.
-- O sistema retorna uma confirmação da atualização realizada.
-- O controlador recebe a confirmação e finaliza o fluxo da operação.
 
+- A interface solicita ao controlador o processamento da operação.
+
+- O controlador requisita os dados da entrada do produto.
+
+- A interface retorna o identificador do produto e a quantidade informada.
+
+- O controlador repassa a responsabilidade de negócio para o :GerenciadorEstoque, solicitando o registro da entrada.
+
+- O :GerenciadorEstoque solicita ao :BDEstoque a busca do produto pelo seu identificador.
+
+- O :BDEstoque localiza, atua de forma passiva e retorna os dados do produto para o gerenciador.
+
+- O :GerenciadorEstoque envia uma mensagem para a própria entidade :Produto atualizar sua quantidade interna.
+
+- O :Produto realiza a alteração de sua quantidade e retorna uma confirmação de sucesso.
+
+- O :GerenciadorEstoque envia o objeto atualizado para o :BDEstoque persistir a alteração.
+
+- O :BDEstoque confirma a gravação dos dados.
+
+- O :GerenciadorEstoque devolve a confirmação para o controlador, que finaliza o fluxo da operação exibindo o sucesso na interface.
 
 ## 1.2 Diagrama de Sequência de Projeto
-
 ![DiagramaSequenciaFinalCorrigido.drawio.svg](https://github.com/Luca-Saboia/Desenvolvimento-de-Sistemas-II/blob/main/DiagramaSequenciaFinalCorrigido.drawio.svg)
 
 ## 1.3 Aplicação dos Padrões GRASP
-
-A seguir são apresentados os principais padrões GRASP aplicados ao diagrama de sequência do caso de uso Registrar Entrada de Produto.
+A seguir são apresentados os padrões GRASP aplicados ao novo diagrama de sequência do caso de uso "Registrar Entrada de Produto", corrigidos conforme as diretrizes arquiteturais de boas práticas.
 
 ### 1. Controlador
-#### Aplicação:
+**Aplicação:** O objeto :ControladorEntradaProduto é o ponto de entrada dos eventos de sistema vindos da camada de apresentação. Ele recebe os dados fornecidos pela interface (:TelaEntradaProduto) e delega imediatamente a execução da regra de negócio para a camada lógica correspondente.
 
-O objeto :ControladorEntradaProduto foi definido como responsável por coordenar o fluxo da operação de registro de entrada de produto. Ele recebe os dados fornecidos pela interface e realiza a comunicação com os demais objetos do sistema.
-
-#### Justificativa:
-
-O padrão Controlador estabelece que um objeto deve ser responsável por tratar os eventos do sistema. No diagrama, o controlador centraliza o fluxo da operação, evitando que a interface contenha regras de negócio ou acesso direto às classes do domínio.
+**Justificativa:** O padrão Controlador estabelece que um objeto de fora da camada de interface deve ser responsável por receber e coordenar os eventos do sistema. Ele atua como uma ponte leve, garantindo que a interface não contenha lógica de processamento ou regras de negócio.
 
 ### 2. Especialista em Informação
-#### Aplicação:
+**Aplicação:** * A classe :Produto altera seu próprio saldo através do método somarQuantidade(quantidade), pois ela detém os atributos do produto.
 
-A classe :Produto é responsável por armazenar e manipular os dados relacionados ao produto.
+O objeto :BDEstoque é o especialista em persistência, responsável estritamente por ler (buscarProduto) e gravar (atualizarProduto) os dados.
 
-A classe :Estoque é responsável pela lógica de atualização da quantidade disponível dos produtos.
+**Justificativa:** Este padrão determina que as responsabilidades devem ser atribuídas à classe que possui a informação necessária para executá-la. No modelo corrigido, o banco de dados limita-se a gerenciar os dados (comportamento passivo), enquanto a entidade de domínio (:Produto) manipula seu próprio estado.
 
-O objeto :BDEstoque é responsável pela persistência e recuperação das informações armazenadas.
+### 3. Baixo Acoplamento e Indireção
+**Aplicação:** Introdução do componente :GerenciadorEstoque (camada de serviço/negócio) como intermediário entre o :ControladorEntradaProduto, as entidades de domínio (:Produto) e o mecanismo de persistência (:BDEstoque).
 
-#### Justificativa:
-
-O padrão Especialista em Informação determina que as responsabilidades devem ser atribuídas às classes que possuem as informações necessárias para executá-las. No diagrama, cada objeto executa operações relacionadas às informações que administra, garantindo melhor distribuição das responsabilidades.
-
-### 3. Baixo Acoplamento
-#### Aplicação:
-
-A interface :TelaEntradaProduto comunica-se apenas com o :ControladorEntradaProduto.
-
-O controlador não acessa diretamente as entidades do domínio, utilizando o :BDEstoque como intermediário.
-
-#### Justificativa:
-
-O baixo acoplamento reduz dependências entre os componentes do sistema. No diagrama, a separação entre interface, controle, persistência e domínio facilita futuras alterações e melhora a manutenção do sistema.
+**Justificativa:** O controlador não acessa diretamente o banco de dados e nem o banco de dados interage com as regras de negócio. A inclusão do :GerenciadorEstoque serve como uma Indireção que reduz drasticamente o acoplamento do sistema. Isso garante que mudanças na forma de persistência ou na interface não gerem impactos em cascata no restante do código.
 
 ### 4. Alta Coesão
-#### Aplicação:
+**Aplicação:** * :TelaEntradaProduto foca exclusivamente na interação com o usuário.
 
-A classe :TelaEntradaProduto é responsável apenas pela interação com o usuário.
+:ControladorEntradaProduto apenas gerencia os eventos da tela e direciona para o fluxo de negócio.
 
-O :ControladorEntradaProduto coordena o fluxo da operação.
+:GerenciadorEstoque orquestra puramente a lógica do processo de entrada.
 
-A classe :Estoque concentra as regras relacionadas ao controle de quantidade.
+:BDEstoque isola os comandos SQL/Acesso a dados.
 
-A classe :Produto manipula apenas informações referentes ao produto.
+**Justificativa:** A alta coesão garante que cada classe possua uma atribuição altamente focada, específica e bem definida. A remoção de responsabilidades de controle que antes estavam erroneamente atribuídas ao banco de dados restabeleceu a coesão correta da camada de persistência.
 
-#### Justificativa:
-
-A alta coesão garante que cada classe possua responsabilidades específicas e bem definidas. No diagrama, cada objeto executa funções relacionadas exclusivamente ao seu papel dentro do sistema, tornando a estrutura mais organizada e compreensível.
-
-### 5. Indireção
-#### Aplicação:
-
-O objeto :BDEstoque atua como intermediário entre o :ControladorEntradaProduto e as classes do domínio (:Estoque e :Produto).
-
-#### Justificativa:
-
-O padrão Indireção reduz o acoplamento direto entre os componentes do sistema. No diagrama, o controlador não acessa diretamente o estoque, utilizando o :BDEstoque para intermediar as operações de consulta e atualização dos dados.
-
-### 6. Criador
-#### Aplicação:
-
-A classe :Estoque é responsável por gerenciar as operações relacionadas às movimentações de quantidade dos produtos.
-
-O objeto :BDEstoque é responsável pela recuperação e persistência dos dados necessários para a operação.
-
-#### Justificativa:
-
-O padrão Criador sugere que uma classe deve ser responsável por criar ou gerenciar objetos com os quais possui forte relacionamento. Embora o diagrama não apresente criação explícita de objetos, o :Estoque e o :BDEstoque possuem responsabilidades diretamente relacionadas ao gerenciamento das informações de estoque.
-
-### 7. Polimorfismo
-#### Aplicação:
-
-Esse diagrama não possui polimorfismo.
+### 5. Polimorfismo / Criador
+**Nota de Projeto:** Este cenário específico não faz uso de estruturas polimórficas ou de herança. O princípio Criador também não foi aplicado neste fluxo, dado que o produto já existe no banco de dados e passa apenas por um processo de recuperação e atualização de estado, não demandando a instanciação de novas entidades no contexto atual.
 
 ## 1.4 Considerações Finais
+A reestruturação do diagrama de sequência sanou os problemas de acoplamento e inversão de responsabilidades da versão anterior. Ao retirar do banco de dados (:BDEstoque) o papel inadequado de intermediar lógica e iniciar chamadas para o domínio, o sistema passou a respeitar a natureza passiva e coesa que se espera de uma camada de persistência.
 
-A aplicação dos padrões GRASP no diagrama de sequência permitiu estruturar o sistema de forma organizada, distribuindo corretamente as responsabilidades entre os componentes da aplicação. O uso do padrão Controlador foi essencial para centralizar o fluxo da operação, enquanto os padrões Especialista em Informação e Alta Coesão contribuíram para uma divisão clara das funções de cada classe.
-
-Além disso, a utilização do padrão Indireção e do princípio de Baixo Acoplamento favorece a manutenção e evolução do sistema, reduzindo dependências entre as camadas da aplicação. A separação entre interface, controle, persistência e domínio observada no diagrama demonstra uma arquitetura alinhada às boas práticas de desenvolvimento de software orientado a objetos.
+A centralização do fluxo de negócios no :GerenciadorEstoque estabeleceu uma arquitetura em camadas limpa, escalável e de fácil manutenção. O resultado final demonstra uma clara separação de conceitos (Interface, Controle, Domínio e Persistência), aderindo estritamente aos princípios de design orientado a objetos preconizados pelo GRASP.
